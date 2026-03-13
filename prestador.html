@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Braviva — Seja uma Parceira</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #2D9B5A; --verde-dark: #1e7040; --verde-light: #e6f5ed;
+  --creme: #FAF7F2; --creme2: #F0EAE0;
+  --cinza: #1C1C1C; --cinza-meio: #707070; --branco: #FFFFFF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--creme); color:var(--cinza); overflow-x:hidden; }
+
+nav {
+  position:fixed; top:0; left:0; right:0; padding:16px 56px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(250,247,242,0.92); backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,0,0.06); z-index:100;
+}
+.logo { font-family:'Fraunces',serif; font-weight:900; font-size:1.55rem; color:var(--cinza); }
+.logo span { color:var(--verde); }
+.nav-pill { background:var(--cinza); color:white; padding:8px 20px; border-radius:100px; text-decoration:none; font-size:0.84rem; font-weight:500; transition:background 0.2s; }
+.nav-pill:hover { background:var(--verde); }
+
+.hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; padding-top:65px; }
+
+.hero-left {
+  background:var(--verde); padding:72px 56px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.hero-left::before { content:''; position:absolute; top:-150px; right:-150px; width:450px; height:450px; background:rgba(255,255,255,0.07); border-radius:50%; }
+.hero-left::after { content:''; position:absolute; bottom:-100px; left:-80px; width:300px; height:300px; background:rgba(0,0,0,0.07); border-radius:50%; }
+
+.eyebrow {
+  display:inline-flex; align-items:center; gap:7px;
+  background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9);
+  padding:5px 14px; border-radius:100px; font-size:0.75rem; font-weight:500;
+  text-transform:uppercase; letter-spacing:0.8px; margin-bottom:24px; width:fit-content;
+  position:relative; z-index:1; animation:fadeUp 0.7s ease both;
+}
+.hero-left h1 {
+  font-family:'Fraunces',serif; font-size:clamp(2.4rem,4.2vw,3.6rem);
+  font-weight:900; color:white; line-height:1.06; letter-spacing:-1.5px;
+  margin-bottom:18px; position:relative; z-index:1; animation:fadeUp 0.7s 0.1s ease both;
+}
+.hero-left h1 em { font-style:italic; font-weight:400; color:rgba(255,255,255,0.8); }
+.hero-left p { font-size:0.97rem; color:rgba(255,255,255,0.72); line-height:1.65; max-width:380px; font-weight:300; margin-bottom:32px; position:relative; z-index:1; animation:fadeUp 0.7s 0.2s ease both; }
+
+.photo-collage { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:28px; position:relative; z-index:1; animation:fadeUp 0.7s 0.3s ease both; }
+.photo-collage img { width:100%; object-fit:cover; border-radius:13px; display:block; }
+.photo-collage img:first-child { grid-column:1/2; grid-row:1/3; height:190px; }
+.photo-collage img:nth-child(2),
+.photo-collage img:nth-child(3) { height:90px; }
+
+.stats-row { display:flex; gap:24px; align-items:center; position:relative; z-index:1; animation:fadeUp 0.7s 0.4s ease both; }
+.stat-n { font-family:'Fraunces',serif; font-size:1.9rem; font-weight:900; color:white; line-height:1; }
+.stat-l { font-size:0.72rem; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.6px; }
+.stat-sep { width:1px; height:36px; background:rgba(255,255,255,0.2); }
+
+.hero-right { background:var(--creme); padding:56px 52px 56px 44px; display:flex; align-items:center; overflow-y:auto; }
+.form-wrap { width:100%; max-width:400px; }
+.form-heading { font-family:'Fraunces',serif; font-size:1.6rem; font-weight:700; letter-spacing:-0.4px; margin-bottom:5px; animation:fadeUp 0.7s 0.1s ease both; }
+.form-sub { font-size:0.86rem; color:var(--cinza-meio); margin-bottom:24px; animation:fadeUp 0.7s 0.15s ease both; }
+.form-group { margin-bottom:13px; }
+.form-group label { display:block; font-size:0.72rem; font-weight:500; text-transform:uppercase; letter-spacing:0.7px; color:var(--cinza-meio); margin-bottom:5px; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:11px 13px; border:1.5px solid #DDD5C8;
+  border-radius:10px; font-family:'DM Sans',sans-serif; font-size:0.9rem;
+  color:var(--cinza); background:white; outline:none; transition:all 0.2s; appearance:none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color:var(--verde); box-shadow:0 0 0 3px rgba(45,155,90,0.1);
+}
+.form-group textarea { resize:none; height:64px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+.chip { padding:5px 11px; border-radius:8px; background:#EDE8DF; border:1.5px solid transparent; font-size:0.78rem; cursor:pointer; transition:all 0.18s; user-select:none; }
+.chip:hover { background:var(--verde-light); border-color:var(--verde); }
+.chip.on { background:var(--verde-light); border-color:var(--verde); color:var(--verde-dark); font-weight:600; }
+
+.btn-submit { width:100%; padding:14px; background:var(--verde); color:white; border:none; border-radius:11px; font-family:'Fraunces',serif; font-weight:700; font-size:0.98rem; cursor:pointer; transition:all 0.22s; margin-top:4px; }
+.btn-submit:hover { background:var(--verde-dark); transform:translateY(-1px); box-shadow:0 8px 22px rgba(45,155,90,0.3); }
+
+.err-bar { background:#FFF0F0; border:1px solid #FFBABA; color:#C0392B; border-radius:8px; padding:9px 13px; font-size:0.82rem; margin-bottom:12px; display:none; }
+
+.strip { background:var(--cinza); padding:26px 56px; display:flex; gap:36px; align-items:center; justify-content:center; flex-wrap:wrap; }
+.strip-item { display:flex; align-items:center; gap:9px; color:rgba(255,255,255,0.65); font-size:0.86rem; }
+.strip-item span:first-child { font-size:1.1rem; }
+
+.section { padding:88px 56px; }
+.sec-label { font-size:0.73rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--verde); font-weight:600; margin-bottom:11px; }
+.sec-title { font-family:'Fraunces',serif; font-size:clamp(1.8rem,2.8vw,2.6rem); font-weight:900; letter-spacing:-0.8px; line-height:1.1; margin-bottom:44px; max-width:480px; }
+
+.gallery-grid { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:210px 210px; gap:11px; margin-bottom:56px; }
+.gallery-grid img { width:100%; height:100%; object-fit:cover; border-radius:15px; display:block; }
+.gallery-grid img:first-child { grid-row:1/3; }
+
+.benefits-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.benefit-item { background:var(--creme2); border-radius:16px; padding:26px 22px; border:1.5px solid transparent; transition:all 0.22s; }
+.benefit-item:hover { border-color:rgba(45,155,90,0.3); transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.06); }
+.b-icon { font-size:1.5rem; margin-bottom:12px; }
+.benefit-item h3 { font-family:'Fraunces',serif; font-weight:700; font-size:0.97rem; margin-bottom:7px; }
+.benefit-item p { font-size:0.84rem; color:var(--cinza-meio); line-height:1.6; }
+
+.how-bg { background:var(--creme2); }
+.steps-row { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.step { text-align:center; }
+.step-circle { width:56px; height:56px; border-radius:50%; background:var(--verde); color:white; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:900; font-size:1.2rem; margin:0 auto 14px; }
+.step h4 { font-family:'Fraunces',serif; font-weight:700; font-size:0.93rem; margin-bottom:5px; }
+.step p { font-size:0.81rem; color:var(--cinza-meio); line-height:1.5; }
+
+footer { background:var(--cinza); color:rgba(255,255,255,0.4); padding:34px 56px; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; flex-wrap:wrap; gap:14px; }
+.f-logo { font-family:'Fraunces',serif; font-weight:900; font-size:1.25rem; color:white; }
+.f-logo span { color:var(--verde); }
+.f-links { display:flex; gap:18px; }
+.f-links a { color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.78rem; transition:color 0.2s; }
+.f-links a:hover { color:var(--verde); }
+
+/* MODAIS */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:999; align-items:center; justify-content:center; }
+.modal-overlay.show { display:flex; }
+.modal { background:white; border-radius:22px; padding:48px 40px; text-align:center; max-width:400px; width:90%; animation:pop 0.4s cubic-bezier(.175,.885,.32,1.275) both; }
+.modal-icon { font-size:2.8rem; margin-bottom:14px; }
+.modal h2 { font-family:'Fraunces',serif; font-size:1.4rem; font-weight:900; margin-bottom:9px; }
+.modal p { color:var(--cinza-meio); font-size:0.88rem; line-height:1.6; margin-bottom:22px; }
+.modal-btn { padding:10px 26px; border:2px solid var(--cinza); border-radius:9px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:0.88rem; transition:all 0.2s; background:transparent; }
+.modal-btn:hover { background:var(--cinza); color:white; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pop { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+
+@media(max-width:860px){
+  .hero { grid-template-columns:1fr; }
+  .hero-left,.hero-right { padding:44px 22px; }
+  nav,.strip,.section,footer { padding-left:22px; padding-right:22px; }
+  .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gallery-grid img:first-child { grid-row:auto; height:170px; }
+  .benefits-grid,.steps-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Bra<span>viva</span></div>
+  <a href="contratante.html" class="nav-pill">Preciso de limpeza →</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">✦ Para profissionais de limpeza</div>
+    <h1>Trabalhe perto<br>de casa.<br><em>Ganhe mais.</em></h1>
+    <p>Cadastre-se na Braviva e receba pedidos de clientes da sua região. Você define os horários e constrói sua carteira.</p>
+    <div class="photo-collage">
+      <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=420&q=80&fit=crop" alt="Profissional de limpeza">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=280&q=80&fit=crop" alt="Limpeza residencial">
+      <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=280&q=80&fit=crop" alt="Casa organizada">
+    </div>
+    <div class="stats-row">
+      <div><div class="stat-n">2.400+</div><div class="stat-l">Profissionais</div></div>
+      <div class="stat-sep"></div>
+      <div><div class="stat-n">R$1.800</div><div class="stat-l">Média/mês</div></div>
+      <div class="stat-sep"></div>
+      <div><div class="stat-n">4.9★</div><div class="stat-l">Avaliação</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="form-wrap">
+      <div class="form-heading">Comece agora — é grátis</div>
+      <div class="form-sub">Preencha seus dados e apareça para clientes da sua região</div>
+      <div class="err-bar" id="errBar"></div>
+      <form id="formPrest" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Nome completo *</label><input type="text" id="nome" placeholder="Seu nome" required></div>
+          <div class="form-group"><label>CPF *</label><input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" required oninput="maskCPF(this)"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Telefone / WhatsApp *</label><input type="tel" id="tel" placeholder="(11) 99999-9999" required oninput="maskPhone(this)"></div>
+          <div class="form-group"><label>E-mail</label><input type="email" id="email" placeholder="seu@email.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Cidade *</label><input type="text" id="cidade" placeholder="Ex: São Paulo" required></div>
+          <div class="form-group"><label>Bairro / Região *</label><input type="text" id="bairro" placeholder="Ex: Pinheiros" required></div>
+        </div>
+        <div class="form-group">
+          <label>Disponibilidade *</label>
+          <select id="disp" required>
+            <option value="">Selecione...</option>
+            <option>Dias de semana (manhã)</option>
+            <option>Dias de semana (tarde)</option>
+            <option>Dias de semana (integral)</option>
+            <option>Finais de semana</option>
+            <option>Qualquer dia</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Serviços que realiza</label>
+          <div class="chips" id="chips">
+            <div class="chip" onclick="toggleChip(this)">🏠 Limpeza geral</div>
+            <div class="chip" onclick="toggleChip(this)">✨ Faxina pesada</div>
+            <div class="chip" onclick="toggleChip(this)">👕 Passar roupa</div>
+            <div class="chip" onclick="toggleChip(this)">🍳 Cozinhar</div>
+            <div class="chip" onclick="toggleChip(this)">🪟 Pós-obra</div>
+            <div class="chip" onclick="toggleChip(this)">🐾 Pet friendly</div>
+          </div>
+        </div>
+        <div class="form-group"><label>Experiência (opcional)</label><textarea id="exp" placeholder="Conte brevemente sua experiência..."></textarea></div>
+        <button type="submit" class="btn-submit">Quero me cadastrar →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item"><span>✅</span> Cadastro 100% gratuito</div>
+  <div class="strip-item"><span>📍</span> Clientes só da sua região</div>
+  <div class="strip-item"><span>💬</span> Combinação direta por WhatsApp</div>
+  <div class="strip-item"><span>⭐</span> Construa sua reputação</div>
+</div>
+
+<section class="section" style="background:var(--branco)">
+  <div class="sec-label">Por que a Braviva</div>
+  <div class="sec-title">Tudo que você precisa para prosperar</div>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&fit=crop" alt="Profissional limpando">
+    <img src="https://images.unsplash.com/photo-1527515545081-5db817172677?w=380&q=80&fit=crop" alt="Cozinha limpa">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=380&q=80&fit=crop" alt="Ambiente organizado">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=380&q=80&fit=crop" alt="Sala limpa">
+    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=380&q=80&fit=crop" alt="Trabalho doméstico">
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-item"><div class="b-icon">💸</div><h3>Renda garantida</h3><p>Receba pedidos constantes de clientes na sua região. Quanto melhor avaliada, mais oportunidades surgem.</p></div>
+    <div class="benefit-item"><div class="b-icon">🕐</div><h3>Horário flexível</h3><p>Você decide quando trabalhar. Escolha os dias e horários que encaixam melhor na sua vida.</p></div>
+    <div class="benefit-item"><div class="b-icon">📍</div><h3>Só perto de você</h3><p>Receba pedidos apenas no seu bairro e região. Sem deslocamentos longos e cansativos.</p></div>
+  </div>
+</section>
+
+<section class="section how-bg">
+  <div class="sec-label">Como funciona</div>
+  <div class="sec-title">Em 4 passos simples</div>
+  <div class="steps-row">
+    <div class="step"><div class="step-circle">1</div><h4>Cadastre-se</h4><p>Preencha seus dados e sua região de atendimento</p></div>
+    <div class="step"><div class="step-circle">2</div><h4>Seja encontrada</h4><p>Clientes da sua região visualizam seu perfil</p></div>
+    <div class="step"><div class="step-circle">3</div><h4>Preste o serviço</h4><p>Combine diretamente via WhatsApp</p></div>
+    <div class="step"><div class="step-circle">4</div><h4>Seja avaliada</h4><p>Ganhe estrelas e fidelize sua clientela</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Bra<span>viva</span></div>
+  <div class="f-links"><a href="contratante.html">Para contratantes</a><a href="admin.html">Admin</a></div>
+  <div>© 2025 Braviva — Todos os direitos reservados</div>
+</footer>
+
+<div class="modal-overlay" id="modalOk">
+  <div class="modal"><div class="modal-icon">🎉</div><h2>Cadastro realizado!</h2><p>Ótimo! Seu cadastro foi recebido com sucesso. Nossa equipe entrará em contato pelo WhatsApp em breve.</p><button class="modal-btn" onclick="closeOk()">Fechar</button></div>
+</div>
+<div class="modal-overlay" id="modalDup">
+  <div class="modal"><div class="modal-icon">⚠️</div><h2>Cadastro já existe</h2><p id="dupMsg">Este telefone ou CPF já está cadastrado. Entre em contato pelo WhatsApp para atualizar seus dados.</p><button class="modal-btn" onclick="closeDup()">Fechar</button></div>
+</div>
+
+<script>
+const DB = {
+  KEY:'braviva_registros',
+  getAll(){ return JSON.parse(localStorage.getItem(this.KEY)||'[]'); },
+  save(l){ localStorage.setItem(this.KEY,JSON.stringify(l)); },
+  add(r){
+    const lista = this.getAll();
+    const tel = r.telefone.replace(/\D/g,'');
+    const cpf = (r.cpf||'').replace(/\D/g,'');
+    if(lista.find(x => x.tipo===r.tipo && x.telefone.replace(/\D/g,'')===tel))
+      return {ok:false,msg:'Este número de WhatsApp já está cadastrado como prestadora.'};
+    if(cpf && lista.find(x => x.tipo===r.tipo && (x.cpf||'').replace(/\D/g,'')===cpf))
+      return {ok:false,msg:'Este CPF já possui um cadastro ativo como prestadora.'};
+    r.id='BV'+Date.now(); r.status='ativo'; r.dataCadastro=new Date().toLocaleString('pt-BR');
+    lista.push(r); this.save(lista); return {ok:true};
+  }
+};
+function maskPhone(el){let v=el.value.replace(/\D/g,'');v=v.length<=10?v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3'):v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');el.value=v;}
+function maskCPF(el){let v=el.value.replace(/\D/g,'');v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}
+function toggleChip(el){el.classList.toggle('on');}
+function closeOk(){document.getElementById('modalOk').classList.remove('show');document.getElementById('formPrest').reset();document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));}
+function closeDup(){document.getElementById('modalDup').classList.remove('show');}
+function submitForm(e){
+  e.preventDefault();
+  const rec={tipo:'PRESTADOR',nome:document.getElementById('nome').value.trim(),cpf:document.getElementById('cpf').value,telefone:document.getElementById('tel').value,email:document.getElementById('email').value,cidade:document.getElementById('cidade').value.trim(),bairro:document.getElementById('bairro').value.trim(),disponibilidade:document.getElementById('disp').value,servicos:[...document.querySelectorAll('.chip.on')].map(c=>c.textContent.trim()).join(', '),experiencia:document.getElementById('exp').value};
+  const res=DB.add(rec);
+  if(!res.ok){document.getElementById('dupMsg').textContent=res.msg;document.getElementById('modalDup').classList.add('show');return;}
+  document.getElementById('modalOk').classList.add('show');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Braviva — Painel Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde:#2D9B5A; --verde-dark:#1e7040; --verde-light:#e6f5ed;
+  --azul:#1A56DB; --azul-light:#dce8ff;
+  --cinza:#1C1C2E; --cinza2:#2A2A3E; --cinza-meio:#6B6B8A;
+  --bg:#F5F7FF; --branco:#FFFFFF; --borda:#E8ECFB;
+  --laranja:#F59E0B; --vermelho:#EF4444; --roxo:#8B5CF6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cinza);}
+
+/* ===== AUTH SCREENS ===== */
+.auth-screen{position:fixed;inset:0;background:var(--cinza);display:flex;align-items:center;justify-content:center;z-index:9999;}
+.auth-card{background:var(--cinza2);border-radius:20px;padding:48px;width:380px;border:1px solid rgba(255,255,255,0.08);animation:pop 0.4s ease both;}
+.auth-logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.8rem;color:white;margin-bottom:4px;}
+.auth-logo span{color:var(--verde);}
+.auth-sub{color:rgba(255,255,255,0.4);font-size:0.84rem;margin-bottom:28px;}
+.auth-badge{display:inline-block;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);color:#F59E0B;padding:5px 12px;border-radius:6px;font-size:0.75rem;font-weight:600;margin-bottom:20px;}
+.f-label{display:block;font-size:0.74rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;}
+.f-input{width:100%;padding:11px 14px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:white;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;margin-bottom:14px;transition:border 0.2s;}
+.f-input:focus{border-color:var(--verde);}
+.f-hint{font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:-10px;margin-bottom:14px;}
+.f-error{color:#EF4444;font-size:0.8rem;margin-top:-8px;margin-bottom:12px;display:none;}
+.btn-auth{width:100%;padding:13px;background:var(--verde);color:white;border:none;border-radius:10px;font-family:'Fraunces',serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.2s;margin-top:4px;}
+.btn-auth:hover{background:var(--verde-dark);}
+.link-btn{background:none;border:none;color:rgba(255,255,255,0.45);font-size:0.82rem;cursor:pointer;text-decoration:underline;margin-top:14px;display:block;font-family:'DM Sans',sans-serif;transition:color 0.2s;}
+.link-btn:hover{color:var(--verde);}
+
+/* ===== DASHBOARD ===== */
+.dashboard{display:none;}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:230px;background:var(--cinza);padding:24px 0;z-index:100;}
+.sidebar-logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;color:white;padding:0 24px 28px;border-bottom:1px solid rgba(255,255,255,0.07);display:block;}
+.sidebar-logo span{color:var(--verde);}
+.nav-section{padding:18px 24px 6px;font-size:0.68rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.28);}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 24px;color:rgba(255,255,255,0.5);cursor:pointer;font-size:0.88rem;transition:all 0.2s;border-left:3px solid transparent;}
+.nav-item:hover,.nav-item.active{color:white;background:rgba(255,255,255,0.06);border-left-color:var(--verde);}
+.nav-item .ic{font-size:0.95rem;width:18px;text-align:center;}
+.main{margin-left:230px;padding:28px 36px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+.page-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;letter-spacing:-0.5px;}
+.topbar-right{display:flex;gap:10px;align-items:center;}
+
+.btn{padding:9px 18px;border-radius:9px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.86rem;cursor:pointer;transition:all 0.2s;border:none;display:flex;align-items:center;gap:6px;}
+.btn-g{background:var(--verde);color:white;}
+.btn-g:hover{background:var(--verde-dark);}
+.btn-a{background:var(--azul);color:white;}
+.btn-a:hover{background:var(--azul-dark,#1040a8);}
+.btn-out{background:white;color:var(--cinza);border:1.5px solid var(--borda);}
+.btn-out:hover{border-color:#aaa;}
+.btn-red{background:white;color:var(--vermelho);border:1.5px solid var(--vermelho);}
+.btn-red:hover{background:var(--vermelho);color:white;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--branco);border-radius:14px;padding:20px;border:1px solid var(--borda);}
+.stat-label{font-size:0.74rem;color:var(--cinza-meio);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;}
+.stat-val{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;line-height:1;margin-bottom:3px;}
+.stat-sub{font-size:0.76rem;color:var(--cinza-meio);}
+.c-g{color:var(--verde);} .c-a{color:var(--azul);} .c-l{color:var(--laranja);} .c-r{color:var(--roxo);}
+
+/* FILTERS */
+.filter-bar{background:white;border-radius:14px;padding:18px 20px;border:1px solid var(--borda);display:flex;gap:12px;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;}
+.fgroup{flex:1;min-width:130px;}
+.fgroup label{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--cinza-meio);margin-bottom:5px;}
+.fgroup input,.fgroup select{width:100%;padding:8px 12px;border:1.5px solid var(--borda);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.86rem;color:var(--cinza);background:white;outline:none;appearance:none;transition:border 0.2s;}
+.fgroup input:focus,.fgroup select:focus{border-color:var(--azul);}
+
+/* TABLE */
+.tbl-wrap{background:white;border-radius:14px;border:1px solid var(--borda);overflow:hidden;}
+.tbl-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--borda);}
+.tbl-title{font-family:'Fraunces',serif;font-weight:700;font-size:0.97rem;}
+.tbl-count{font-size:0.8rem;color:var(--cinza-meio);background:var(--bg);padding:3px 10px;border-radius:100px;}
+.tbl-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;padding:10px 14px;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--cinza-meio);font-weight:500;background:#FAFBFF;border-bottom:1px solid var(--borda);}
+td{padding:12px 14px;font-size:0.86rem;border-bottom:1px solid var(--borda);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#FAFBFF;}
+.badge{display:inline-block;padding:3px 9px;border-radius:100px;font-size:0.72rem;font-weight:600;}
+.b-p{background:#D4F5E2;color:#1e7040;}
+.b-c{background:#DCE8FF;color:#1040a8;}
+.b-ativo{background:#D4F5E2;color:#1e7040;}
+.b-inativo{background:#FFE4E4;color:#C0392B;}
+.b-pend{background:#FFF3CD;color:#856404;}
+
+.action-btn{padding:4px 10px;border-radius:6px;font-size:0.75rem;font-weight:500;cursor:pointer;border:none;transition:all 0.2s;}
+.ab-ativo{background:#FFE4E4;color:#C0392B;} .ab-ativo:hover{background:#C0392B;color:white;}
+.ab-inativo{background:#D4F5E2;color:#1e7040;} .ab-inativo:hover{background:#1e7040;color:white;}
+
+.empty{text-align:center;padding:52px;color:var(--cinza-meio);}
+.empty-icon{font-size:2.2rem;margin-bottom:10px;}
+.empty-t{font-family:'Fraunces',serif;font-weight:700;margin-bottom:5px;}
+
+/* DEMO BANNER */
+.demo-bar{background:var(--cinza2);color:white;border-radius:14px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.demo-bar p{font-size:0.86rem;color:rgba(255,255,255,0.6);} .demo-bar strong{color:white;}
+
+.section-page{display:none;} .section-page.active{display:block;}
+
+/* EXPORT PAGE */
+.export-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:660px;}
+.exp-card{background:white;border-radius:14px;padding:28px;border:1px solid var(--borda);}
+.exp-card .icon{font-size:2.2rem;margin-bottom:14px;}
+.exp-card h3{font-family:'Fraunces',serif;font-weight:700;font-size:1rem;margin-bottom:7px;}
+.exp-card p{font-size:0.83rem;color:var(--cinza-meio);line-height:1.5;margin-bottom:18px;}
+.exp-card .btn{width:100%;justify-content:center;}
+
+/* MODAIS */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:2000;align-items:center;justify-content:center;}
+.modal-bg.show{display:flex;}
+.modal-box{background:white;border-radius:18px;padding:40px 36px;max-width:420px;width:90%;animation:pop 0.35s cubic-bezier(.175,.885,.32,1.275) both;}
+.modal-box h3{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:900;margin-bottom:8px;}
+.modal-box p{font-size:0.86rem;color:var(--cinza-meio);line-height:1.6;margin-bottom:20px;}
+.modal-box .f-label-m{display:block;font-size:0.74px;color:var(--cinza-meio);margin-bottom:5px;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.6px;}
+.modal-box .m-input{width:100%;padding:10px 13px;border:1.5px solid var(--borda);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--cinza);outline:none;margin-bottom:12px;transition:border 0.2s;}
+.modal-box .m-input:focus{border-color:var(--verde);}
+.modal-foot{display:flex;gap:10px;margin-top:4px;}
+.modal-foot .btn{flex:1;justify-content:center;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(0.87)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<!-- ======== TELA DE LOGIN ======== -->
+<div class="auth-screen" id="screenLogin">
+  <div class="auth-card">
+    <div class="auth-logo">Bra<span>viva</span></div>
+    <div class="auth-sub">Painel Administrativo</div>
+    <div>
+      <label class="f-label">Usuário</label>
+      <input class="f-input" id="lUser" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div>
+      <label class="f-label">Senha</label>
+      <input class="f-input" type="password" id="lPass" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="f-error" id="lErr">Usuário ou senha incorretos.</div>
+    <button class="btn-auth" onclick="doLogin()">Entrar</button>
+    <button class="link-btn" onclick="showEsqueciSenha()">Esqueci minha senha</button>
+  </div>
+</div>
+
+<!-- ======== TROCA OBRIGATÓRIA DE SENHA ======== -->
+<div class="auth-screen" id="screenTrocaSenha" style="display:none">
+  <div class="auth-card">
+    <div class="auth-logo">Bra<span>viva</span></div>
+    <div class="auth-sub">Primeiro acesso detectado</div>
+    <div class="auth-badge">⚠️ Troca de senha obrigatória</div>
+    <p style="color:rgba(255,255,255,0.55);font-size:0.84rem;margin-bottom:20px;line-height:1.5;">Por segurança, você precisa criar uma nova senha antes de continuar.</p>
+    <div>
+      <label class="f-label">Nova senha *</label>
+      <input class="f-input" type="password" id="novaSenha1" placeholder="Mínimo 6 caracteres">
+    </div>
+    <div>
+      <label class="f-label">Confirmar nova senha *</label>
+      <input class="f-input" type="password" id="novaSenha2" placeholder="Repita a senha">
+    </div>
+    <div>
+      <label class="f-label">E-mail de recuperação</label>
+      <input class="f-input" type="email" id="novoEmail" placeholder="admin@braviva.com.br">
+      <div class="f-hint">Usado para recuperar acesso caso esqueça a senha.</div>
+    </div>
+    <div class="f-error" id="trocaErr"></div>
+    <button class="btn-auth" onclick="confirmarTroca()">Definir nova senha e entrar</button>
+  </div>
+</div>
+
+<!-- ======== ESQUECI SENHA ======== -->
+<div class="auth-screen" id="screenEsqueci" style="display:none">
+  <div class="auth-card">
+    <div class="auth-logo">Bra<span>viva</span></div>
+    <div class="auth-sub">Recuperar acesso</div>
+    <p style="color:rgba(255,255,255,0.55);font-size:0.84rem;margin-bottom:22px;line-height:1.5;">Informe o e-mail cadastrado para receber a senha temporária. Depois você poderá alterá-la.</p>
+    <div>
+      <label class="f-label">E-mail de recuperação</label>
+      <input class="f-input" type="email" id="recEmail" placeholder="admin@braviva.com.br">
+    </div>
+    <div class="f-error" id="recErr"></div>
+    <div id="recMsg" style="display:none;background:rgba(45,155,90,0.15);border:1px solid rgba(45,155,90,0.3);color:#4ade80;padding:10px 14px;border-radius:8px;font-size:0.82rem;margin-bottom:14px;"></div>
+    <button class="btn-auth" onclick="enviarRecuperacao()">Enviar senha temporária</button>
+    <button class="link-btn" onclick="voltarLogin()">← Voltar ao login</button>
+  </div>
+</div>
+
+<!-- ======== DASHBOARD ======== -->
+<div class="dashboard" id="dashboard">
+  <div class="sidebar">
+    <span class="sidebar-logo">Bra<span>viva</span></span>
+    <div class="nav-section">Menu</div>
+    <div class="nav-item active" onclick="goPage('overview',this)"><span class="ic">📊</span> Visão Geral</div>
+    <div class="nav-item" onclick="goPage('registros',this)"><span class="ic">👥</span> Registros</div>
+    <div class="nav-item" onclick="goPage('prestadores',this)"><span class="ic">🧹</span> Prestadoras</div>
+    <div class="nav-item" onclick="goPage('contratantes',this)"><span class="ic">🏠</span> Contratantes</div>
+    <div class="nav-section">Sistema</div>
+    <div class="nav-item" onclick="goPage('exportar',this)"><span class="ic">📥</span> Exportar</div>
+    <div class="nav-item" onclick="goPage('config',this)"><span class="ic">⚙️</span> Configurações</div>
+    <div class="nav-item" onclick="doLogout()"><span class="ic">🚪</span> Sair</div>
+  </div>
+
+  <div class="main">
+
+    <!-- OVERVIEW -->
+    <div class="section-page active" id="page-overview">
+      <div class="topbar">
+        <div class="page-title">Visão Geral</div>
+        <div class="topbar-right">
+          <button class="btn btn-out" onclick="loadDemo()">📦 Dados demo</button>
+          <button class="btn btn-g" onclick="exportExcel('todos')">⬇ Exportar tudo</button>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <div><strong>🚀 Sistema Braviva pronto para uso</strong><p>Dados das landing pages aparecem aqui automaticamente. Use "Dados demo" para visualizar exemplos.</p></div>
+        <button class="btn btn-out" onclick="loadDemo()">Carregar demo</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total registros</div><div class="stat-val c-g" id="sTotal">0</div><div class="stat-sub">Atualizado agora</div></div>
+        <div class="stat-card"><div class="stat-label">Prestadoras ativas</div><div class="stat-val c-a" id="sPrest">0</div><div class="stat-sub">Disponíveis</div></div>
+        <div class="stat-card"><div class="stat-label">Contratantes ativos</div><div class="stat-val c-l" id="sContr">0</div><div class="stat-sub">Aguardando match</div></div>
+        <div class="stat-card"><div class="stat-label">Regiões cobertas</div><div class="stat-val c-r" id="sReg">0</div><div class="stat-sub">Bairros únicos</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-head"><span class="tbl-title">Últimos cadastros</span><span class="tbl-count" id="cAll">0</span></div>
+        <div class="tbl-scroll">
+          <table><thead><tr><th>Tipo</th><th>Nome</th><th>Telefone</th><th>Cidade</th><th>Bairro</th><th>Status</th><th>Data</th></tr></thead>
+          <tbody id="tbAll"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTROS + FILTROS -->
+    <div class="section-page" id="page-registros">
+      <div class="topbar">
+        <div class="page-title">Todos os Registros</div>
+        <div class="topbar-right">
+          <button class="btn btn-g" onclick="exportExcel('filtrado')">⬇ Exportar filtrado</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="fgroup"><label>Tipo</label><select id="fTipo" onchange="renderFiltrado()"><option value="">Todos</option><option value="PRESTADOR">Prestadoras</option><option value="CONTRATANTE">Contratantes</option></select></div>
+        <div class="fgroup"><label>Status</label><select id="fStatus" onchange="renderFiltrado()"><option value="">Todos</option><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></div>
+        <div class="fgroup"><label>Cidade</label><input id="fCidade" placeholder="São Paulo" oninput="renderFiltrado()"></div>
+        <div class="fgroup"><label>Bairro</label><input id="fBairro" placeholder="Pinheiros" oninput="renderFiltrado()"></div>
+        <div class="fgroup"><label>Nome</label><input id="fNome" placeholder="Buscar..." oninput="renderFiltrado()"></div>
+        <button class="btn btn-out" onclick="limparFiltros()">✕ Limpar</button>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-head"><span class="tbl-title">Resultados</span><span class="tbl-count" id="cFilt">0</span></div>
+        <div class="tbl-scroll">
+          <table><thead><tr><th>Tipo</th><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Cidade</th><th>Bairro</th><th>Status</th><th>Info extra</th><th>Data</th><th>Ação</th></tr></thead>
+          <tbody id="tbFilt"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRESTADORAS -->
+    <div class="section-page" id="page-prestadores">
+      <div class="topbar">
+        <div class="page-title">Prestadoras de Serviço</div>
+        <div class="topbar-right">
+          <button class="btn btn-g" onclick="exportExcel('prestadores')">⬇ Exportar</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="fgroup"><label>Status</label><select id="fpStatus" onchange="renderPrest()"><option value="">Todos</option><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></div>
+        <div class="fgroup"><label>Cidade</label><input id="fpCidade" placeholder="Cidade..." oninput="renderPrest()"></div>
+        <div class="fgroup"><label>Bairro</label><input id="fpBairro" placeholder="Bairro..." oninput="renderPrest()"></div>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-head"><span class="tbl-title">Prestadoras cadastradas</span><span class="tbl-count" id="cPrest">0</span></div>
+        <div class="tbl-scroll">
+          <table><thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Telefone</th><th>Cidade</th><th>Bairro</th><th>Disponib.</th><th>Serviços</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody id="tbPrest"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTRATANTES -->
+    <div class="section-page" id="page-contratantes">
+      <div class="topbar">
+        <div class="page-title">Contratantes</div>
+        <div class="topbar-right">
+          <button class="btn btn-a" onclick="exportExcel('contratantes')">⬇ Exportar</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="fgroup"><label>Status</label><select id="fcStatus" onchange="renderContr()"><option value="">Todos</option><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></div>
+        <div class="fgroup"><label>Cidade</label><input id="fcCidade" placeholder="Cidade..." oninput="renderContr()"></div>
+        <div class="fgroup"><label>Bairro</label><input id="fcBairro" placeholder="Bairro..." oninput="renderContr()"></div>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-head"><span class="tbl-title">Contratantes cadastrados</span><span class="tbl-count" id="cContr">0</span></div>
+        <div class="tbl-scroll">
+          <table><thead><tr><th>ID</th><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Cidade</th><th>Bairro</th><th>Imóvel</th><th>Frequência</th><th>Status</th><th>Ação</th></tr></thead>
+          <tbody id="tbContr"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPORTAR -->
+    <div class="section-page" id="page-exportar">
+      <div class="topbar"><div class="page-title">Exportar Dados</div></div>
+      <div class="export-cards">
+        <div class="exp-card"><div class="icon">📊</div><h3>Todos os registros</h3><p>Exporta prestadoras e contratantes em uma única planilha Excel (.csv).</p><button class="btn btn-g" onclick="exportExcel('todos')">⬇ Exportar Excel</button></div>
+        <div class="exp-card"><div class="icon">🧹</div><h3>Somente prestadoras</h3><p>Exporta apenas as profissionais de limpeza com todos os dados.</p><button class="btn btn-g" onclick="exportExcel('prestadores')">⬇ Exportar Excel</button></div>
+        <div class="exp-card"><div class="icon">🏠</div><h3>Somente contratantes</h3><p>Exporta apenas os contratantes com dados da residência e frequência.</p><button class="btn btn-a" onclick="exportExcel('contratantes')">⬇ Exportar Excel</button></div>
+        <div class="exp-card"><div class="icon">🔍</div><h3>Exportar filtrado</h3><p>Aplique filtros na aba "Registros" e exporte somente os resultados.</p><button class="btn btn-out" onclick="goPage('registros')">→ Ir para Registros</button></div>
+      </div>
+      <div style="margin-top:24px;background:white;border-radius:14px;padding:24px;border:1px solid var(--borda);max-width:660px;">
+        <h3 style="font-family:'Fraunces',serif;font-weight:700;margin-bottom:7px;">🗑 Gerenciar dados</h3>
+        <p style="font-size:0.84rem;color:var(--cinza-meio);margin-bottom:16px;">Limpar todos os registros do sistema. Esta ação é irreversível.</p>
+        <button class="btn btn-red" onclick="limparTudo()">🗑 Limpar todos os dados</button>
+      </div>
+    </div>
+
+    <!-- CONFIGURAÇÕES -->
+    <div class="section-page" id="page-config">
+      <div class="topbar"><div class="page-title">Configurações</div></div>
+      <div style="background:white;border-radius:14px;padding:32px;border:1px solid var(--borda);max-width:460px;">
+        <h3 style="font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;margin-bottom:20px;">🔒 Alterar senha</h3>
+        <div>
+          <label class="f-label-c" style="display:block;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--cinza-meio);margin-bottom:5px;">Senha atual</label>
+          <input type="password" id="cSenhaAtual" class="c-input" style="width:100%;padding:10px 13px;border:1.5px solid var(--borda);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;margin-bottom:12px;transition:border 0.2s;" placeholder="Senha atual">
+        </div>
+        <div>
+          <label class="f-label-c" style="display:block;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--cinza-meio);margin-bottom:5px;">Nova senha</label>
+          <input type="password" id="cNovaSenha" style="width:100%;padding:10px 13px;border:1.5px solid var(--borda);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;margin-bottom:12px;transition:border 0.2s;" placeholder="Mínimo 6 caracteres">
+        </div>
+        <div>
+          <label class="f-label-c" style="display:block;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.6px;color:var(--cinza-meio);margin-bottom:5px;">Confirmar nova senha</label>
+          <input type="password" id="cConfSenha" style="width:100%;padding:10px 13px;border:1.5px solid var(--borda);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;margin-bottom:12px;transition:border 0.2s;" placeholder="Repita a senha">
+        </div>
+        <div id="cErr" style="color:var(--vermelho);font-size:0.8rem;margin-bottom:10px;display:none;"></div>
+        <div id="cOk" style="color:var(--verde);font-size:0.8rem;margin-bottom:10px;display:none;">✅ Senha alterada com sucesso!</div>
+        <button class="btn btn-g" onclick="alterarSenha()">Salvar nova senha</button>
+
+        <hr style="margin:28px 0;border:none;border-top:1px solid var(--borda);">
+        <h3 style="font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;margin-bottom:14px;">✉️ E-mail de recuperação</h3>
+        <div id="emailAtual" style="font-size:0.86rem;color:var(--cinza-meio);margin-bottom:12px;"></div>
+        <input type="email" id="cEmail" style="width:100%;padding:10px 13px;border:1.5px solid var(--borda);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;margin-bottom:12px;" placeholder="novo@email.com">
+        <button class="btn btn-out" onclick="salvarEmail()">Atualizar e-mail</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== DB =====
+const DB = {
+  KEY:'braviva_registros', AKEY:'braviva_admin',
+  getAdmin(){return JSON.parse(localStorage.getItem(this.AKEY)||JSON.stringify({user:'admin',pass:'456789',email:'',primeiroAcesso:true}));},
+  saveAdmin(d){localStorage.setItem(this.AKEY,JSON.stringify(d));},
+  getAll(){return JSON.parse(localStorage.getItem(this.KEY)||'[]');},
+  save(l){localStorage.setItem(this.KEY,JSON.stringify(l));},
+  updateStatus(id,status){
+    const l=this.getAll();const i=l.findIndex(r=>r.id===id);
+    if(i>=0){l[i].status=status;this.save(l);return true;}return false;
+  }
+};
+
+// ===== AUTH =====
+function doLogin(){
+  const u=document.getElementById('lUser').value.trim();
+  const p=document.getElementById('lPass').value;
+  const adm=DB.getAdmin();
+  const err=document.getElementById('lErr');
+  if(u===adm.user&&p===adm.pass){
+    err.style.display='none';
+    if(adm.primeiroAcesso){
+      document.getElementById('screenLogin').style.display='none';
+      document.getElementById('screenTrocaSenha').style.display='flex';
+    } else { enterDashboard(); }
+  } else { err.style.display='block'; }
+}
+
+function confirmarTroca(){
+  const s1=document.getElementById('novaSenha1').value;
+  const s2=document.getElementById('novaSenha2').value;
+  const em=document.getElementById('novoEmail').value;
+  const err=document.getElementById('trocaErr');
+  if(s1.length<6){err.textContent='A senha deve ter pelo menos 6 caracteres.';err.style.display='block';return;}
+  if(s1!==s2){err.textContent='As senhas não coincidem.';err.style.display='block';return;}
+  const adm=DB.getAdmin();
+  adm.pass=s1; adm.primeiroAcesso=false; adm.email=em||adm.email;
+  DB.saveAdmin(adm);
+  document.getElementById('screenTrocaSenha').style.display='none';
+  enterDashboard();
+}
+
+function showEsqueciSenha(){
+  document.getElementById('screenLogin').style.display='none';
+  document.getElementById('screenEsqueci').style.display='flex';
+}
+function voltarLogin(){
+  document.getElementById('screenEsqueci').style.display='none';
+  document.getElementById('screenLogin').style.display='flex';
+}
+function enviarRecuperacao(){
+  const em=document.getElementById('recEmail').value.trim().toLowerCase();
+  const adm=DB.getAdmin();
+  const err=document.getElementById('recErr');
+  const msg=document.getElementById('recMsg');
+  err.style.display='none'; msg.style.display='none';
+  if(!em){err.textContent='Informe o e-mail.';err.style.display='block';return;}
+  const admEmail=(adm.email||'').toLowerCase().trim();
+  if(!admEmail){err.textContent='Nenhum e-mail cadastrado. Entre em contato com o suporte.';err.style.display='block';return;}
+  if(em!==admEmail){err.textContent='E-mail não encontrado no sistema.';err.style.display='block';return;}
+  // Gera senha temporária
+  const temp='BRV'+Math.random().toString(36).substring(2,8).toUpperCase();
+  adm.pass=temp; adm.primeiroAcesso=true;
+  DB.saveAdmin(adm);
+  msg.textContent='✅ Senha temporária gerada: '+temp+' — Use-a para entrar e defina uma nova senha.';
+  msg.style.display='block';
+}
+
+function doLogout(){
+  document.getElementById('dashboard').style.display='none';
+  document.getElementById('screenLogin').style.display='flex';
+  document.getElementById('lUser').value='';
+  document.getElementById('lPass').value='';
+}
+
+function enterDashboard(){
+  document.getElementById('screenLogin').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  renderAll();
+}
+
+// ===== NAV =====
+function goPage(id, el){
+  document.querySelectorAll('.section-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  else {
+    document.querySelectorAll('.nav-item').forEach(n=>{
+      if(n.textContent.trim().toLowerCase().includes(id.substring(0,4).toLowerCase())) n.classList.add('active');
+    });
+  }
+  if(id==='config') loadConfig();
+  renderAll();
+}
+
+// ===== RENDER =====
+function statusBadge(s){return `<span class="badge ${s==='ativo'?'b-ativo':'b-inativo'}">${s==='ativo'?'● Ativo':'○ Inativo'}</span>`;}
+function tipoBadge(t){return `<span class="badge ${t==='PRESTADOR'?'b-p':'b-c'}">${t==='PRESTADOR'?'🧹':'🏠'} ${t}</span>`;}
+function toggleBtn(id,status){return `<button class="action-btn ${status==='ativo'?'ab-ativo':'ab-inativo'}" onclick="toggleStatus('${id}')">${status==='ativo'?'Inativar':'Ativar'}</button>`;}
+
+function renderAll(){
+  const all=DB.getAll();
+  const prest=all.filter(r=>r.tipo==='PRESTADOR');
+  const contr=all.filter(r=>r.tipo==='CONTRATANTE');
+  const ativos=all.filter(r=>r.status==='ativo');
+  const bairros=new Set(all.map(r=>r.bairro).filter(Boolean));
+
+  set('sTotal',all.length); set('sPrest',prest.filter(r=>r.status==='ativo').length);
+  set('sContr',contr.filter(r=>r.status==='ativo').length); set('sReg',bairros.size);
+  set('cAll',all.length+' registros');
+
+  const tbAll=document.getElementById('tbAll');
+  if(!all.length){tbAll.innerHTML=emptyRow(7,'📋','Nenhum registro','Cadastros das landing pages aparecerão aqui');return;}
+  tbAll.innerHTML=[...all].reverse().slice(0,25).map(r=>`<tr><td>${tipoBadge(r.tipo)}</td><td>${r.nome}</td><td>${r.telefone}</td><td>${r.cidade||'—'}</td><td>${r.bairro||'—'}</td><td>${statusBadge(r.status)}</td><td>${r.dataCadastro}</td></tr>`).join('');
+
+  renderFiltrado(); renderPrest(); renderContr();
+}
+
+function renderFiltrado(){
+  let d=DB.getAll();
+  const t=val('fTipo'),s=val('fStatus'),c=val('fCidade').toLowerCase(),b=val('fBairro').toLowerCase(),n=val('fNome').toLowerCase();
+  if(t)d=d.filter(r=>r.tipo===t);
+  if(s)d=d.filter(r=>r.status===s);
+  if(c)d=d.filter(r=>(r.cidade||'').toLowerCase().includes(c));
+  if(b)d=d.filter(r=>(r.bairro||'').toLowerCase().includes(b));
+  if(n)d=d.filter(r=>(r.nome||'').toLowerCase().includes(n));
+  set('cFilt',d.length+' registros');
+  const tb=document.getElementById('tbFilt');
+  if(!d.length){tb.innerHTML=emptyRow(10,'🔍','Nenhum resultado','Ajuste os filtros acima');return;}
+  tb.innerHTML=d.map(r=>`<tr><td>${tipoBadge(r.tipo)}</td><td>${r.nome}</td><td>${r.telefone}</td><td>${r.email||'—'}</td><td>${r.cidade||'—'}</td><td>${r.bairro||'—'}</td><td>${statusBadge(r.status)}</td><td>${r.tipo==='PRESTADOR'?(r.disponibilidade||'—'):(r.frequencia||'—')}</td><td>${r.dataCadastro}</td><td>${toggleBtn(r.id,r.status)}</td></tr>`).join('');
+}
+
+function renderPrest(){
+  let d=DB.getAll().filter(r=>r.tipo==='PRESTADOR');
+  const s=val('fpStatus'),c=val('fpCidade').toLowerCase(),b=val('fpBairro').toLowerCase();
+  if(s)d=d.filter(r=>r.status===s);
+  if(c)d=d.filter(r=>(r.cidade||'').toLowerCase().includes(c));
+  if(b)d=d.filter(r=>(r.bairro||'').toLowerCase().includes(b));
+  set('cPrest',d.length+' prestadoras');
+  const tb=document.getElementById('tbPrest');
+  if(!d.length){tb.innerHTML=emptyRow(10,'🧹','Nenhuma prestadora','Cadastros virão das landing pages');return;}
+  tb.innerHTML=d.map(r=>`<tr><td style="font-size:0.75rem;color:var(--cinza-meio)">${r.id}</td><td>${r.nome}</td><td>${r.cpf||'—'}</td><td>${r.telefone}</td><td>${r.cidade||'—'}</td><td>${r.bairro||'—'}</td><td>${r.disponibilidade||'—'}</td><td style="max-width:160px;font-size:0.8rem">${r.servicos||'—'}</td><td>${statusBadge(r.status)}</td><td>${toggleBtn(r.id,r.status)}</td></tr>`).join('');
+}
+
+function renderContr(){
+  let d=DB.getAll().filter(r=>r.tipo==='CONTRATANTE');
+  const s=val('fcStatus'),c=val('fcCidade').toLowerCase(),b=val('fcBairro').toLowerCase();
+  if(s)d=d.filter(r=>r.status===s);
+  if(c)d=d.filter(r=>(r.cidade||'').toLowerCase().includes(c));
+  if(b)d=d.filter(r=>(r.bairro||'').toLowerCase().includes(b));
+  set('cContr',d.length+' contratantes');
+  const tb=document.getElementById('tbContr');
+  if(!d.length){tb.innerHTML=emptyRow(10,'🏠','Nenhum contratante','Cadastros virão das landing pages');return;}
+  tb.innerHTML=d.map(r=>`<tr><td style="font-size:0.75rem;color:var(--cinza-meio)">${r.id}</td><td>${r.nome}</td><td>${r.telefone}</td><td>${r.email||'—'}</td><td>${r.cidade||'—'}</td><td>${r.bairro||'—'}</td><td>${r.imovel||'—'}</td><td>${r.frequencia||'—'}</td><td>${statusBadge(r.status)}</td><td>${toggleBtn(r.id,r.status)}</td></tr>`).join('');
+}
+
+function toggleStatus(id){
+  const all=DB.getAll();
+  const r=all.find(x=>x.id===id);
+  if(!r)return;
+  DB.updateStatus(id, r.status==='ativo'?'inativo':'ativo');
+  renderAll();
+}
+
+function limparFiltros(){
+  ['fTipo','fStatus','fpStatus','fcStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['fCidade','fBairro','fNome','fpCidade','fpBairro','fcCidade','fcBairro'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  renderAll();
+}
+
+// ===== CONFIG =====
+function loadConfig(){
+  const adm=DB.getAdmin();
+  const el=document.getElementById('emailAtual');
+  if(el) el.textContent='E-mail atual: '+(adm.email||'Não definido');
+}
+function alterarSenha(){
+  const sa=document.getElementById('cSenhaAtual').value;
+  const sn=document.getElementById('cNovaSenha').value;
+  const sc=document.getElementById('cConfSenha').value;
+  const err=document.getElementById('cErr');
+  const ok=document.getElementById('cOk');
+  err.style.display='none'; ok.style.display='none';
+  const adm=DB.getAdmin();
+  if(sa!==adm.pass){err.textContent='Senha atual incorreta.';err.style.display='block';return;}
+  if(sn.length<6){err.textContent='Nova senha deve ter pelo menos 6 caracteres.';err.style.display='block';return;}
+  if(sn!==sc){err.textContent='As novas senhas não coincidem.';err.style.display='block';return;}
+  adm.pass=sn; DB.saveAdmin(adm);
+  ok.style.display='block';
+  document.getElementById('cSenhaAtual').value='';
+  document.getElementById('cNovaSenha').value='';
+  document.getElementById('cConfSenha').value='';
+}
+function salvarEmail(){
+  const em=document.getElementById('cEmail').value.trim();
+  const adm=DB.getAdmin();
+  adm.email=em; DB.saveAdmin(adm);
+  loadConfig();
+  alert('✅ E-mail atualizado!');
+}
+
+// ===== EXPORT =====
+function exportExcel(modo){
+  let d=DB.getAll();
+  if(modo==='prestadores') d=d.filter(r=>r.tipo==='PRESTADOR');
+  if(modo==='contratantes') d=d.filter(r=>r.tipo==='CONTRATANTE');
+  if(modo==='filtrado'){
+    const t=val('fTipo'),s=val('fStatus'),c=val('fCidade').toLowerCase(),b=val('fBairro').toLowerCase(),n=val('fNome').toLowerCase();
+    if(t)d=d.filter(r=>r.tipo===t);if(s)d=d.filter(r=>r.status===s);
+    if(c)d=d.filter(r=>(r.cidade||'').toLowerCase().includes(c));
+    if(b)d=d.filter(r=>(r.bairro||'').toLowerCase().includes(b));
+    if(n)d=d.filter(r=>(r.nome||'').toLowerCase().includes(n));
+  }
+  if(!d.length){alert('Nenhum dado para exportar.');return;}
+  const h=['ID','Tipo','Status','Data','Nome','CPF','Telefone','E-mail','Cidade','Bairro','Disponib./Frequência','Imóvel','Cômodos','Serviços/Obs','Experiência'];
+  const rows=d.map(r=>[r.id,r.tipo,r.status,r.dataCadastro,r.nome,r.cpf||'',r.telefone,r.email||'',r.cidade||'',r.bairro||'',r.tipo==='PRESTADOR'?(r.disponibilidade||''):(r.frequencia||''),r.imovel||'',r.comodos||'',r.tipo==='PRESTADOR'?(r.servicos||''):(r.observacoes||''),r.experiencia||'']);
+  const bom='\uFEFF', sep=';', esc=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const csv=bom+[h,...rows].map(row=>row.map(esc).join(sep)).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`braviva_${modo}_${new Date().toISOString().split('T')[0]}.csv`;a.click();
+  URL.revokeObjectURL(url);
+}
+
+function limparTudo(){
+  if(confirm('⚠️ ATENÇÃO: Isso apagará TODOS os registros permanentemente. Confirma?')){
+    localStorage.removeItem('braviva_registros');renderAll();alert('Dados apagados.');
+  }
+}
+
+// ===== DEMO =====
+function loadDemo(){
+  const demo=[
+    {tipo:'PRESTADOR',nome:'Maria Santos',cpf:'123.456.789-01',telefone:'(11) 98765-4321',email:'maria@email.com',cidade:'São Paulo',bairro:'Pinheiros',disponibilidade:'Dias de semana (integral)',servicos:'🏠 Limpeza geral, ✨ Faxina pesada',experiencia:'5 anos'},
+    {tipo:'PRESTADOR',nome:'Joana Oliveira',cpf:'234.567.890-12',telefone:'(11) 97654-3210',email:'joana@email.com',cidade:'São Paulo',bairro:'Vila Madalena',disponibilidade:'Dias de semana (manhã)',servicos:'🏠 Limpeza geral, 👕 Passar roupa',experiencia:'3 anos'},
+    {tipo:'PRESTADOR',nome:'Ana Lima',cpf:'345.678.901-23',telefone:'(11) 96543-2109',email:'ana@email.com',cidade:'Guarulhos',bairro:'Centro',disponibilidade:'Qualquer dia',servicos:'🍳 Cozinhar, 🐾 Pet friendly',experiencia:'10 anos'},
+    {tipo:'CONTRATANTE',nome:'Pedro Costa',telefone:'(11) 94321-0987',email:'pedro@email.com',cidade:'São Paulo',bairro:'Pinheiros',imovel:'Apartamento médio (50–100m²)',comodos:'3–4 cômodos',frequencia:'1x semana',observacoes:'Tenho cachorro'},
+    {tipo:'CONTRATANTE',nome:'Fernanda Rocha',telefone:'(11) 93210-9876',email:'fernanda@email.com',cidade:'São Paulo',bairro:'Vila Madalena',imovel:'Casa pequena (até 100m²)',comodos:'5–6 cômodos',frequencia:'2x semana',observacoes:''},
+    {tipo:'CONTRATANTE',nome:'Carlos Mendes',telefone:'(11) 92109-8765',email:'carlos@email.com',cidade:'São Paulo',bairro:'Pinheiros',imovel:'Apartamento grande (acima de 100m²)',comodos:'5–6 cômodos',frequencia:'3x semana',observacoes:'Produtos hipoalérgicos'},
+  ];
+  const lista=DB.getAll();
+  const DEMO_TEL = new Set(lista.map(r=>r.telefone.replace(/\D/g,'')));
+  const toAdd = demo.filter(r=>!DEMO_TEL.has(r.telefone.replace(/\D/g,'')));
+  toAdd.forEach(r=>{r.id='BV'+Date.now()+Math.random().toString(36).slice(2,5);r.status='ativo';r.dataCadastro=new Date().toLocaleString('pt-BR');lista.push(r);});
+  DB.save(lista); renderAll();
+  alert(`✅ ${toAdd.length} registros demo adicionados!`);
+}
+
+// ===== UTILS =====
+function val(id){const el=document.getElementById(id);return el?el.value:'';}
+function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
+function emptyRow(cols,icon,title,sub){return `<tr><td colspan="${cols}"><div class="empty"><div class="empty-icon">${icon}</div><div class="empty-t">${title}</div><div>${sub}</div></div></td></tr>`;}
+</script>
+</body>
+</html>
